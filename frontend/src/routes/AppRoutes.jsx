@@ -8,12 +8,23 @@ import CourseDetailPage from '../Page/CourseDetail'
 import Home from '../Page/Home'
 import AdminProtectedRoute from '../components/AdminProtectedRoute'
 import BookSlotPage from '../Page/BookSlot'
+import { ToastContainer } from "react-toastify";
+import "react-toastify/dist/ReactToastify.css";
 
 
 
 function AppRoutes() {
   return (
     <div>
+      <ToastContainer
+        position='top-right'
+        autoClose={3000}
+        hideProgressBar={false}
+        closeOnClick
+        pauseOnHover
+        draggable
+        theme='dark'
+      />
         <Routes>
             <Route path='/signin' element={<SignInPage/>} />
             <Route path='/signup' element={<SignUpPage/>} />

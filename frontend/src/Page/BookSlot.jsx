@@ -12,6 +12,7 @@ import { useNavigate } from "react-router-dom";
 import axios from "axios";
 import gsap from "gsap";
 import API from "../api"
+import { toast } from "react-toastify";
 
 const BookSlotPage = () => {
   const navigate = useNavigate();
@@ -140,7 +141,7 @@ const BookSlotPage = () => {
       !formData.selectedDate ||
       !formData.selectedTime
     ) {
-      alert("Please fill in all required fields");
+      toast.error("Please fill in all required fields");
       return;
     }
 
@@ -165,7 +166,7 @@ const BookSlotPage = () => {
       }
     } catch (error) {
       console.error("Booking error:", error);
-      alert(
+      toast.error(
         error.response?.data?.message || "Error booking slot: " + error.message
       );
     } finally {

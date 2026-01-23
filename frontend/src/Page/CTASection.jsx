@@ -88,7 +88,7 @@ const CTASection = () => {
 
           {/* BUTTONS */}
           <div className='flex flex-col sm:flex-row gap-4 justify-center mb-10 lg:mb-12'>
-            <button className='cta-btn bg-primary text-dark px-8 sm:px-10 py-3 sm:py-4 rounded-xl font-semibold flex items-center justify-center gap-2 hover:bg-teal-700 transition'>
+            <button onClick={()=>navigate("/signup")} className='cta-btn bg-primary text-dark px-8 sm:px-10 py-3 sm:py-4 rounded-xl font-semibold flex items-center justify-center gap-2 hover:bg-teal-700 transition'>
               Start Free Trial
               <ArrowRight size={20} />
             </button>

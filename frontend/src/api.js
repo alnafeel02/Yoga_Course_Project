@@ -2,7 +2,7 @@ import axios from "axios";
 
 const API = axios.create({
   // Add a fallback URL in case the .env isn't loading correctly
-  baseURL: import.meta.env.VITE_API_URL || "http://localhost:5000/api",
+  baseURL: import.meta.env.VITE_API_URL ,
 });
 
 API.interceptors.request.use((config) => {

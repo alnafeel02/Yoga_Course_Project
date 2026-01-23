@@ -49,7 +49,10 @@ const AdminDashboard = () => {
      const response = await API({
        method,
        url: endpoint, // No need for API_BASE_URL here; Axios uses the one in api.js
-       data, // Axios automatically handles JSON vs FormData
+       data,
+       headers: {
+         Authorization: `Bearer ${localStorage.getItem("adminToken")}`,
+       },
      });
      return response.data;
    } catch (error) {
@@ -158,6 +161,7 @@ const AdminDashboard = () => {
 
   const handleLogout = () => {
     localStorage.removeItem("adminToken");
+    localStorage.removeItem("admin");
     navigate("/signin");
   };
 
@@ -598,7 +602,7 @@ useEffect(() => {
               </button>
 
               {/* Notification Dropdown */}
-               {showNotifications && (
+              {showNotifications && (
                 <div className='absolute right-0 mt-2 w-96 bg-white border border-gray-200 rounded-lg shadow-xl z-50 max-h-96 overflow-y-auto'>
                   <div className='p-4 border-b border-gray-200'>
                     <h3 className='font-bold text-gray-900'>Notifications</h3>
@@ -1199,6 +1203,245 @@ useEffect(() => {
 
       {/* Modal is unchanged (not included in the diff for brevity) */}
       {/* ... Modal content ... */}
+
+      {/* Modal */}
+      {showModal && (
+        <div className='fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 p-4'>
+          <div className='bg-white rounded-lg p-8 max-w-2xl w-full max-h-[90vh] overflow-y-auto'>
+            <h2 className='text-2xl font-bold text-gray-900 mb-6'>
+              {editingId ? "Edit Course" : "Add New Course"}
+            </h2>
+
+            <div className='space-y-4'>
+              <div>
+                <label className='block text-sm font-semibold text-gray-900 mb-2'>
+                  Course Title *
+                </label>
+                <input
+                  type='text'
+                  name='title'
+                  value={formData.title}
+                  onChange={handleInputChange}
+                  placeholder='Enter course title'
+                  className='w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:border-teal-600'
+                />
+              </div>
+
+              <div>
+                <label className='block text-sm font-semibold text-gray-900 mb-2'>
+                  Level
+                </label>
+                <select
+                  name='level'
+                  value={formData.level}
+                  onChange={handleInputChange}
+                  className='w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:border-teal-600'
+                >
+                  <option>Beginner</option>
+                  <option>Intermediate</option>
+                  <option>Advanced</option>
+                  <option>All Levels</option>
+                </select>
+              </div>
+
+              <div>
+                <label className='block text-sm font-semibold text-gray-900 mb-2'>
+                  Price ($) *
+                </label>
+                <input
+                  type='number'
+                  name='price'
+                  value={formData.price}
+                  onChange={handleInputChange}
+                  placeholder='e.g., 49'
+                  className='w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:border-teal-600'
+                />
+              </div>
+
+              <div>
+                <label className='block text-sm font-semibold text-gray-900 mb-2'>
+                  Duration *
+                </label>
+                <input
+                  type='text'
+                  name='duration'
+                  value={formData.duration}
+                  onChange={handleInputChange}
+                  placeholder='e.g., 6 weeks'
+                  className='w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:border-teal-600'
+                />
+              </div>
+
+              <div>
+                <label className='block text-sm font-semibold text-gray-900 mb-2'>
+                  Description *
+                </label>
+                <textarea
+                  name='description'
+                  value={formData.description}
+                  onChange={handleInputChange}
+                  placeholder='Brief course description'
+                  rows='3'
+                  className='w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:border-teal-600'
+                />
+              </div>
+
+              <div>
+                <label className='block text-sm font-semibold text-gray-900 mb-2'>
+                  What You Learn (comma separated)
+                </label>
+                <input
+                  type='text'
+                  name='whatYouLearn'
+                  value={formData.whatYouLearn}
+                  onChange={handleInputChange}
+                  placeholder='e.g., Flexibility, Breathing, Postures'
+                  className='w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:border-teal-600'
+                />
+              </div>
+
+              <div>
+                <label className='block text-sm font-semibold text-gray-900 mb-2'>
+                  Includes (comma separated)
+                </label>
+                <input
+                  type='text'
+                  name='includes'
+                  value={formData.includes}
+                  onChange={handleInputChange}
+                  placeholder='e.g., Certificate, Notes PDF, Lifetime Access'
+                  className='w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:border-teal-600'
+                />
+              </div>
+
+              <div>
+                <label className='block text-sm font-semibold text-gray-900 mb-2'>
+                  Instructor Bio
+                </label>
+                <textarea
+                  name='instructorBio'
+                  value={formData.instructorBio}
+                  onChange={handleInputChange}
+                  placeholder='Bio of the instructor'
+                  rows='3'
+                  className='w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:border-teal-600'
+                />
+              </div>
+
+              <div>
+                <label className='block text-sm font-semibold text-gray-900 mb-2'>
+                  Schedule
+                </label>
+                <input
+                  type='text'
+                  name='schedule'
+                  value={formData.schedule}
+                  onChange={handleInputChange}
+                  placeholder='e.g., Mon–Fri, 6 AM – 7 AM'
+                  className='w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:border-teal-600'
+                />
+              </div>
+
+              <div>
+                <label className='block text-sm font-semibold text-gray-900 mb-2'>
+                  Status
+                </label>
+                <select
+                  name='status'
+                  value={formData.status}
+                  onChange={handleInputChange}
+                  className='w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:border-teal-600'
+                >
+                  <option>Active</option>
+                  <option>Inactive</option>
+                  <option>Pending</option>
+                </select>
+              </div>
+
+              <div>
+                <label className='block text-sm font-semibold text-gray-900 mb-2'>
+                  Instructor
+                </label>
+                <input
+                  type='text'
+                  name='instructor'
+                  value={formData.instructor}
+                  onChange={handleInputChange}
+                  placeholder='Instructor name'
+                  className='w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:border-teal-600'
+                />
+              </div>
+
+              <div>
+                <label className='block text-sm font-semibold text-gray-900 mb-2'>
+                  Course Image
+                </label>
+                <input
+                  type='file'
+                  accept='image/*'
+                  onChange={handleFileChange}
+                  className='w-full'
+                />
+                {previewImage && (
+                  <img
+                    src={previewImage}
+                    alt='Preview'
+                    className='mt-2 w-48 h-32 object-cover rounded-lg border border-gray-300'
+                  />
+                )}
+              </div>
+
+              <div>
+                <label className='block text-sm font-semibold text-gray-900 mb-2'>
+                  Students
+                </label>
+                <input
+                  type='text'
+                  name='students'
+                  value={formData.students}
+                  onChange={handleInputChange}
+                  placeholder='e.g., 12.5K'
+                  className='w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:border-teal-600'
+                />
+              </div>
+
+              <div>
+                <label className='block text-sm font-semibold text-gray-900 mb-2'>
+                  Rating
+                </label>
+                <input
+                  type='text'
+                  name='rating'
+                  value={formData.rating}
+                  onChange={handleInputChange}
+                  placeholder='e.g., 4.9'
+                  className='w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:border-teal-600'
+                />
+              </div>
+
+              <div className='flex gap-4 pt-4'>
+                <button
+                  onClick={handleCloseModal}
+                  className='flex-1 px-4 py-2 border border-gray-300 text-gray-900 rounded-lg font-semibold hover:bg-gray-50 transition'
+                >
+                  Cancel
+                </button>
+                <button
+                  onClick={handleSaveCourse}
+                  disabled={loading}
+                  className='flex-1 px-4 py-2 bg-teal-600 text-white rounded-lg font-semibold hover:bg-teal-700 transition disabled:opacity-50'
+                >
+                  {loading
+                    ? "Saving..."
+                    : editingId
+                    ? "Update Course"
+                    : "Add Course"}
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 };

@@ -5,7 +5,59 @@ import API from "../api";
 import axios from "axios";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { toast } from "react-toastify";
 gsap.registerPlugin(ScrollTrigger);
+
+const DetailSkeleton = () => (
+  <div className='w-full bg-dark animate-pulse'>
+    {/* Header Placeholder */}
+    <div className='bg-dark border-b border-gray-700 py-4 h-16'></div>
+
+    <div className='bg-gray-800'>
+      <div className='max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16'>
+        <div className='grid grid-cols-1 lg:grid-cols-3 gap-8'>
+          {/* Left Content Skeleton */}
+          <div className='lg:col-span-2'>
+            <div className='h-8 w-32 bg-gray-700 rounded-full mb-4'></div>
+            <div className='h-12 w-3/4 bg-gray-700 rounded mb-4'></div>
+            <div className='h-20 w-full bg-gray-700 rounded mb-6'></div>
+
+            <div className='flex gap-6 mb-8'>
+              <div className='h-12 w-24 bg-gray-700 rounded'></div>
+              <div className='h-12 w-24 bg-gray-700 rounded'></div>
+              <div className='h-12 w-24 bg-gray-700 rounded'></div>
+            </div>
+
+            {/* Session Grid Placeholder */}
+            <div className='bg-gray-700 rounded-lg p-8 space-y-4'>
+              <div className='h-8 w-1/2 bg-gray-600 rounded mb-6'></div>
+              <div className='grid grid-cols-1 sm:grid-cols-2 gap-4'>
+                {[1, 2, 3, 4].map((i) => (
+                  <div key={i} className='h-20 bg-gray-600 rounded-lg'></div>
+                ))}
+              </div>
+            </div>
+          </div>
+
+          {/* Right Sidebar Skeleton */}
+          <div className='lg:col-span-1'>
+            <div className='bg-gray-700 rounded-lg overflow-hidden shadow-xl'>
+              <div className='h-48 bg-gray-600 w-full'></div>
+              <div className='p-6 space-y-6'>
+                <div className='h-10 w-1/2 bg-gray-600 rounded'></div>
+                <div className='h-12 w-full bg-gray-600 rounded-lg'></div>
+                <div className='space-y-3'>
+                  <div className='h-4 w-full bg-gray-600 rounded'></div>
+                  <div className='h-4 w-full bg-gray-600 rounded'></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+);
 
 const CourseDetailPage = () => {
   const { id } = useParams();
@@ -53,7 +105,7 @@ const CourseDetailPage = () => {
     // Only run animation after data is loaded
     if (!loading && course) {
       ctx = gsap.context(() => {
-        // 1. Target elements
+
         const contentBlocks = gsap.utils.toArray([
           ".hero-content-block",
           ".key-info-cards",
@@ -69,12 +121,9 @@ const CourseDetailPage = () => {
           ".header-intro-element-2", // Title
         ]);
 
-        // 2. Set initial state (opacity: 0, y: 30) for staggered blocks
-        // The animation starts from this state.
         gsap.set(contentBlocks, { opacity: 0, y: 30 });
         gsap.set(headerIntro, { opacity: 0, y: -20 });
 
-        // 3. Animate the Header elements first (Level and Title)
         gsap.to(headerIntro, {
           opacity: 1,
           y: 0,
@@ -82,8 +131,6 @@ const CourseDetailPage = () => {
           stagger: 0.1,
           ease: "power2.out",
         });
-
-        // 4. Animate the rest of the content blocks
         gsap.to(contentBlocks, {
           opacity: 1,
           y: 0,
@@ -100,9 +147,8 @@ const CourseDetailPage = () => {
   // --- END GSAP Animation Logic ---
 
   if (loading) {
-    return <div className='text-center py-20'>Loading...</div>;
+    return <DetailSkeleton />;
   }
-
   if (!course) {
     return (
       <div className='text-center py-20 text-gray-100 text-xl'>
@@ -149,7 +195,7 @@ const CourseDetailPage = () => {
       });
 
       if (res.data.success) {
-        alert(
+        toast.success(
           `Successfully enrolled in: ${
             course.title
           }\nProrated Price: $${totalCost.toFixed(2)}`
@@ -163,7 +209,7 @@ const CourseDetailPage = () => {
       }
     } catch (error) {
       console.error("Enrollment error:", error || error.message);
-      alert(error.response?.data?.message || "Error enrolling in course");
+      toast.error(error.response?.data?.message || "Error enrolling in course");
     }
   };
 

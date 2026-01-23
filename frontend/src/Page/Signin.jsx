@@ -89,6 +89,7 @@ const SignInPage = () => {
       });
       if (res.data.success) {
         login(res.data.user, res.data.token);
+        localStorage.setItem("token", res.data.token);
         navigate("/");
       }
     } catch (err) {

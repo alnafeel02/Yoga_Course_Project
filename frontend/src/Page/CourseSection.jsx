@@ -7,6 +7,31 @@ import { ScrollTrigger } from "gsap/ScrollTrigger"; // Ensure ScrollTrigger is i
 
 // Register the ScrollTrigger plugin
 gsap.registerPlugin(ScrollTrigger);
+const CourseSkeleton = () => (
+  <div className='bg-gray-800 rounded-2xl overflow-hidden shadow-lg w-full sm:w-80 lg:w-96 animate-pulse'>
+    {/* Image Placeholder */}
+    <div className='h-48 lg:h-56 bg-gray-700'></div>
+
+    {/* Content Placeholder */}
+    <div className='p-6 lg:p-8'>
+      <div className='h-6 bg-gray-700 rounded w-3/4 mb-4'></div>
+      <div className='space-y-2 mb-6'>
+        <div className='h-4 bg-gray-700 rounded w-full'></div>
+        <div className='h-4 bg-gray-700 rounded w-5/6'></div>
+      </div>
+
+      {/* Stats Placeholder */}
+      <div className='flex items-center gap-6 mb-6 pb-6 border-b border-gray-700'>
+        <div className='h-4 bg-gray-700 rounded w-12'></div>
+        <div className='h-4 bg-gray-700 rounded w-12'></div>
+        <div className='h-4 bg-gray-700 rounded w-12'></div>
+      </div>
+
+      {/* Button Placeholder */}
+      <div className='h-12 bg-gray-700 rounded-lg w-full'></div>
+    </div>
+  </div>
+);
 
 const CoursesSection = () => {
   const [courses, setCourses] = useState([]);
@@ -80,13 +105,30 @@ const CoursesSection = () => {
   }, [loading, filteredCourses]); // Re-run effect when courses finish loading or are filtered
   // --- END GSAP Animation ---
 
-  if (loading) {
-    return (
-      <div className='w-full flex items-center justify-center py-20'>
-        <p className='text-gray-600 text-lg'>Loading courses...</p>
-      </div>
-    );
-  }
+ if (loading) {
+   return (
+     <section className='w-full bg-gradient-to-br from-gray-700 to-gray-900 py-16 lg:py-24'>
+       <div className='max-w-7xl mx-auto px-4 sm:px-6 lg:px-8'>
+         {/* Same Header as main UI */}
+         <div className='text-center mb-12 lg:mb-16'>
+           <p className='text-teal-500 font-semibold text-xl mb-4'>
+             Our Courses
+           </p>
+           <h2 className='text-4xl text-white lg:text-5xl font-bold mb-6'>
+             Transform Your Practice
+           </h2>
+         </div>
+
+         {/* Skeleton Grid (Showing 3 cards as placeholders) */}
+         <div className='flex flex-wrap gap-6 lg:gap-8 justify-center'>
+           {[1, 2, 3].map((n) => (
+             <CourseSkeleton key={n} />
+           ))}
+         </div>
+       </div>
+     </section>
+   );
+ }
 
   return (
     <section

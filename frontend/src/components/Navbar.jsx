@@ -18,6 +18,7 @@ import {
 const Navbar = () => {
   const navigate = useNavigate();
   const [isOpen, setIsOpen] = useState(false);
+  const [user, setUser] = useState(JSON.parse(localStorage.getItem("user")));
   const menuItems = [
     { icon: Home, label: "Home", href: "hero" },
     { icon: BookOpen, label: "Courses", href: "courses" },
@@ -26,6 +27,13 @@ const Navbar = () => {
   ];
    const handleBookSlot = () => {
      navigate("/book-slot");
+     setIsOpen(false);
+   };
+   const handleLogout = () => {
+     localStorage.removeItem("user");
+     localStorage.removeItem("token");
+     setUser(null); // Update state to re-render UI
+     navigate("/");
      setIsOpen(false);
    };
   return (
@@ -43,7 +51,7 @@ const Navbar = () => {
         </div>
       </div>
 
-      <div className='hidden md:flex items-center gap-8'>
+      <div className='hidden md:hidden lg:flex items-center gap-8'>
         <Link
           to='hero'
           smooth={true}
@@ -78,7 +86,7 @@ const Navbar = () => {
         </Link>
       </div>
 
-      <div className='hidden md:flex items-center gap-4 '>
+      <div className='hidden md:hidden lg:flex items-center gap-4'>
         <button
           onClick={handleBookSlot}
           className='w-34 flex items-center justify-center gap-2 bg-teal-500 text-white py-2 rounded-lg font-semibold hover:bg-teal-600 transition duration-300'
@@ -86,18 +94,22 @@ const Navbar = () => {
           <Calendar size={20} />
           Book a Slot
         </button>
-        <button
-          onClick={() => navigate("/signin")}
-          className='text-white font-medium'
-        >
-          Sign In
-        </button>
-        <button
-          onClick={() => navigate("/signup")}
-          className='bg-primary text-white px-6 py-2 rounded-lg font-medium hover:bg-teal-700'
-        >
-          Get Started
-        </button>
+        {user ? (
+          <button
+            onClick={handleLogout}
+            className='flex items-center gap-2 bg-primary text-white px-6 py-2 rounded-lg font-medium hover:bg-teal-700 transition'
+          >
+            <LogOut size={18} />
+            Logout
+          </button>
+        ) : (
+          <button
+            onClick={() => navigate("/signup")}
+            className='bg-primary text-white px-6 py-2 rounded-lg font-medium hover:bg-teal-700'
+          >
+            Get Started
+          </button>
+        )}
       </div>
       {/* Hamburger Menu Button */}
       <button
@@ -124,7 +136,7 @@ const Navbar = () => {
                   onClick={() => setIsOpen(false)}
                   smooth={true}
                   duration={700}
-                  className='flex items-center gap-3 px-4 py-3 rounded-lg text-gray-700 hover:bg-teal-50 hover:text-primary transition duration-300'
+                  className='flex items-center gap-3 px-4 py-3 rounded-lg text-gray-200 hover:bg-teal-50 hover:text-primary transition duration-300'
                 >
                   <IconComponent size={20} />
                   <span className='font-medium'>{item.label}</span>
@@ -142,18 +154,25 @@ const Navbar = () => {
               <Calendar size={20} />
               Book a Slot
             </button>
-            <button
-              onClick={() => navigate("/signup")}
-              className='w-full bg-primary text-white py-3 rounded-lg font-semibold hover:bg-teal-700 transition duration-300'
-            >
-              Get Started
-            </button>
-            <button
-              onClick={() => navigate("/signin")}
-              className='w-full border-2 border-primary text-primary py-3 rounded-lg font-semibold hover:bg-teal-50 transition duration-300'
-            >
-              Sign In
-            </button>
+            {user ? (
+              <button
+                onClick={handleLogout}
+                className='w-full flex items-center justify-center gap-2 bg-primary text-white py-3 rounded-lg font-semibold'
+              >
+                <LogOut size={20} />
+                Logout
+              </button>
+            ) : (
+              <button
+                onClick={() => {
+                  navigate("/signup");
+                  setIsOpen(false);
+                }}
+                className='w-full bg-primary text-white py-3 rounded-lg font-semibold'
+              >
+                Get Started
+              </button>
+            )}
           </div>
         </div>
       )}
