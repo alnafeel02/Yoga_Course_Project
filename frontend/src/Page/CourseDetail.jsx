@@ -188,7 +188,7 @@ const CourseDetailPage = () => {
       }
 
       // Call enrollment API
-      const res = await axios.post("http://localhost:5000/api/enrollments", {
+      const res = await API.post("/api/enrollments", {
         userId: currentUser.id,
         courseId: course._id,
         selectedSessions,
